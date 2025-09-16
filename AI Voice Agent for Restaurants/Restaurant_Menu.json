@@ -1,0 +1,95 @@
+{
+  "name": "Restaurant Menu",
+  "nodes": [
+    {
+      "parameters": {
+        "operation": "download",
+        "fileId": {
+          "__rl": true,
+          "value": "1YErXZvikXngTvr34ONxmw_TfLyokX59O",
+          "mode": "list",
+          "cachedResultName": "TasteBuds_Cafe_Menu.pdf",
+          "cachedResultUrl": "https://drive.google.com/file/d/1YErXZvikXngTvr34ONxmw_TfLyokX59O/view?usp=drivesdk"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleDrive",
+      "typeVersion": 3,
+      "position": [
+        220,
+        0
+      ],
+      "id": "027a673c-0488-430d-85a5-938bfc879b93",
+      "name": "Google Drive",
+      "credentials": {
+        "googleDriveOAuth2Api": {
+          "id": "a5mYn2gEB2FHtfwa",
+          "name": "Google Drive account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "pdf",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.extractFromFile",
+      "typeVersion": 1,
+      "position": [
+        440,
+        0
+      ],
+      "id": "5be9ceca-c49c-4a38-966a-019c4bcac175",
+      "name": "Extract from File"
+    },
+    {
+      "parameters": {
+        "inputSource": "passthrough"
+      },
+      "type": "n8n-nodes-base.executeWorkflowTrigger",
+      "typeVersion": 1.1,
+      "position": [
+        0,
+        0
+      ],
+      "id": "96306a9d-14bf-4db3-88d1-7ab417e8e580",
+      "name": "When Executed by Another Workflow"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Google Drive": {
+      "main": [
+        [
+          {
+            "node": "Extract from File",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "When Executed by Another Workflow": {
+      "main": [
+        [
+          {
+            "node": "Google Drive",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "versionId": "39078875-d173-4b55-aad0-600a07333bee",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "8e5aa95c0552a76b6f87328dfd800de4d3cc8f008434bf9076c4dfb3cb935d83"
+  },
+  "id": "SgTct58piXwHKaQs",
+  "tags": []
+}
